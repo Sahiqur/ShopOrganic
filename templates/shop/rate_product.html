@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block title %}Rate {{ product.name }} | E-Shop{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --primary-color: #00bfa6;
+        --primary-dark: #009e8a;
+        --coral: #ff6f61;
+        --text-color: #222;
+        --text-light: #6c757d;
+        --bg-light: #f8f9fa;
+        --white: #fff;
+        --border-radius: 10px;
+        --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-color);
+        animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Card Styling */
+    .card {
+        border-radius: var(--border-radius);
+        border: none;
+        box-shadow: var(--shadow);
+        background-color: var(--white);
+        margin-top: 50px;
+        transition: var(--transition);
+        animation: slideUp 0.8s ease-in-out;
+    }
+
+    @keyframes slideUp {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header {
+        background: var(--primary-color);
+        color: var(--white);
+        text-align: center;
+        padding: 1.5rem;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    /* Product Image and Info Styling */
+    .product-img-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .product-img-container img {
+        border-radius: var(--border-radius);
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .product-img-container:hover img {
+        transform: scale(1.1);
+    }
+
+    .product-info {
+        margin-left: 15px;
+    }
+
+    .product-info h5 {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .product-info p {
+        color: var(--text-light);
+    }
+
+    /* Form Styling */
+    .form-label {
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .form-control {
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        border: 1px solid #ddd;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 5px rgba(0, 191, 166, 0.3);
+    }
+
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    .invalid-feedback {
+        display: block;
+        color: #dc3545;
+    }
+
+    /* Button Styling */
+    .btn-primary {
+        background-color: var(--primary-color);
+        color: var(--white);
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--border-radius);
+        font-size: 1.1rem;
+        transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .btn-outline-secondary {
+        font-weight: 600;
+        border-radius: var(--border-radius);
+        padding: 0.75rem 1.5rem;
+        border: 1px solid #ddd;
+        transition: var(--transition);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-2px);
+    }
+
+    .btn-outline-danger {
+        font-weight: 600;
+        border-radius: var(--border-radius);
+        padding: 0.75rem 1.5rem;
+        transition: var(--transition);
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-2px);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+        .card {
+            margin-top: 30px;
+        }
+    }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop:home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'shop:product_detail' product.slug %}">{{ product.name }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Write a Review</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0">Rate {{ product.name }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="flex-shrink-0 product-img-container">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-thumbnail">
+                        {% else %}
+                        <div class="bg-light text-center" style="width: 100px; height: 100px;">
+                            <i class="fas fa-image fa-3x text-muted d-flex justify-content-center align-items-center h-100"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="flex-grow-1 ms-3 product-info">
+                        <h5 class="mb-1">{{ product.name }}</h5>
+                        <p class="text-muted mb-0">{{ product.category.name }}</p>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.rating.id_for_label }}" class="form-label">Rating</label>
+                        {{ form.rating.errors }}
+                        <select class="form-select {% if form.rating.errors %}is-invalid{% endif %}" 
+                                id="{{ form.rating.id_for_label }}" name="{{ form.rating.html_name }}" required>
+                            <option value="" disabled {% if not form.rating.value %}selected{% endif %}>Select rating</option>
+                            <option value="5" {% if form.rating.value == 5 %}selected{% endif %}>★★★★★ (5) Excellent</option>
+                            <option value="4" {% if form.rating.value == 4 %}selected{% endif %}>★★★★☆ (4) Very Good</option>
+                            <option value="3" {% if form.rating.value == 3 %}selected{% endif %}>★★★☆☆ (3) Good</option>
+                            <option value="2" {% if form.rating.value == 2 %}selected{% endif %}>★★☆☆☆ (2) Fair</option>
+                            <option value="1" {% if form.rating.value == 1 %}selected{% endif %}>★☆☆☆☆ (1) Poor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.comment.id_for_label }}" class="form-label">Your Review</label>
+                        {{ form.comment.errors }}
+                        <textarea class="form-control {% if form.comment.errors %}is-invalid{% endif %}" 
+                                  id="{{ form.comment.id_for_label }}" name="{{ form.comment.html_name }}" rows="5">{{ form.comment.value|default:'' }}</textarea>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

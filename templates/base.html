@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Natural Whisper{% endblock %}</title>
+  {% load static %}
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --turquoise: #00bfa6;
+      --turquoise-dark: #009e8a;
+      --coral: #ff6f61;
+      --dark-bg: #0f2027;
+      --light-bg: #f8f9fa;
+      --text-dark: #222;
+      --text-light: #666;
+      --white: #fff;
+      --gradient: linear-gradient(120deg, #00bfa6, #ff6f61);
+      --transition: all 0.35s ease;
+    }
+
+    /* ===== Base Styling ===== */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      background: var(--gradient);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 0.8rem 0;
+    }
+
+    .navbar-brand {
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .navbar-brand:hover { color: #f5f5f5; transform: scale(1.05); }
+
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin-right: 15px;
+      transition: var(--transition);
+    }
+    .nav-link:hover { color: #fffacd !important; transform: translateY(-2px); }
+
+    .btn-outline-light {
+      border-color: var(--white);
+      color: var(--white);
+      border-radius: 30px;
+      transition: var(--transition);
+    }
+    .btn-outline-light:hover {
+      background-color: var(--white);
+      color: var(--turquoise-dark);
+      transform: scale(1.05);
+    }
+
+    /* ===== Search Box ===== */
+    .search-box {
+      position: relative;
+    }
+    .search-box input {
+      border-radius: 25px;
+      padding-left: 1rem;
+      border: 1px solid #ddd;
+      transition: var(--transition);
+    }
+    .search-box input:focus {
+      box-shadow: 0 0 10px rgba(0,191,166,0.3);
+      border-color: var(--turquoise);
+    }
+    .search-box button {
+      border-radius: 25px;
+      background: var(--gradient);
+      border: none;
+      color: #fff;
+      padding: 0 1rem;
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      bottom: 2px;
+      transition: var(--transition);
+    }
+    .search-box button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    /* ===== Product Card ===== */
+    .product-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      background-color: var(--white);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      transition: var(--transition);
+      animation: floatUp 0.8s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    @keyframes floatUp {
+      from {transform: translateY(15px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+    .product-card img {transition: 0.3s ease;}
+    .product-card:hover img {transform: scale(1.07);}
+    .rating i {color: #ffbf00;}
+
+    /* ===== Buttons ===== */
+    .btn-coral {
+      background-color: var(--coral);
+      color: #fff;
+      border-radius: 25px;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-coral:hover {
+      background-color: #ff5a4f;
+      transform: scale(1.05);
+    }
+
+    .btn-turquoise {
+      background-color: var(--turquoise);
+      color: #fff;
+      border-radius: 25px;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-turquoise:hover {
+      background-color: var(--turquoise-dark);
+      transform: scale(1.05);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--dark-bg);
+      color: #ddd;
+      padding: 3rem 0 1rem;
+      margin-top: 5rem;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    footer h5 {
+      color: var(--turquoise);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    footer p, footer a {
+      color: #aaa;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    footer a:hover {
+      color: var(--coral);
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 1.2rem;
+      margin-right: 15px;
+      transition: var(--transition);
+    }
+    .social-icons a:hover {
+      color: var(--turquoise);
+      transform: translateY(-3px);
+    }
+
+    /* ===== Alert Messages ===== */
+    .alert {
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--coral);
+      animation: fadeIn 1s ease-in;
+    }
+  </style>
+
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'shop:home' %}">
+      <i class="fa-solid fa-gem me-2"></i>Natural Whisper
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="{% url 'shop:home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'shop:product_list' %}">Shop</a></li>
+      </ul>
+
+      <form class="d-flex search-box me-3" action="{% url 'shop:product_list' %}" method="get">
+        <input type="search" name="search" placeholder="Search products..." class="form-control">
+        <button><i class="fas fa-search"></i></button>
+      </form>
+
+      <!-- Cart Button -->
+      <a href="{% url 'shop:cart_detail' %}" class="btn btn-outline-light">
+        <i class="fas fa-shopping-cart me-1"></i> Cart
+      </a>
+
+      <!-- User Authentication (Login, Logout, Register) -->
+      {% if user.is_authenticated %}
+        <div class="d-flex ms-3">
+          <a href="{% url 'shop:profile' %}" class="btn btn-outline-light me-2">
+            <i class="fas fa-user me-1"></i> Profile
+          </a>
+          <a href="{% url 'shop:logout' %}" class="btn btn-outline-light">
+            <i class="fas fa-sign-out-alt me-1"></i> Logout
+          </a>
+        </div>
+      {% else %}
+        <div class="d-flex ms-3">
+          <a href="{% url 'shop:login' %}" class="btn btn-outline-light me-2">
+            <i class="fas fa-sign-in-alt me-1"></i> Login
+          </a>
+          <a href="{% url 'shop:register' %}" class="btn btn-coral">
+            <i class="fas fa-user-plus me-1"></i> Register
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Main Section ===== -->
+<main class="container my-5">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5>About Natural Whisper</h5>
+        <p>𝑩𝒊𝒔𝒄𝒐𝒗𝒆𝒓 𝒑𝒓𝒆𝒎𝒊𝒖𝒎 𝒍𝒊𝒇𝒆𝒔𝒕𝒚𝒍𝒆 𝒑𝒓𝒐𝒅𝒖𝒄𝒕𝒔,
+            𝑪𝒖𝒓𝒂𝒕𝒆𝒅 𝒇𝒐𝒓 𝒕𝒉𝒐𝒔𝒆 𝒘𝒉𝒐 𝒂𝒑𝒑𝒓𝒆𝒄𝒊𝒂𝒕𝒆 𝒒𝒖𝒂𝒍𝒊𝒕𝒚 𝒂𝒏𝒅 𝒔𝒕𝒚𝒍𝒆.
+            𝑺𝒉𝒐𝒑 𝒆𝒇𝒇𝒐𝒓𝒕𝒍𝒆𝒔𝒔𝒍𝒚 𝒘𝒊𝒕𝒉 𝒂 𝒔𝒆𝒂𝒎𝒍𝒆𝒔𝒔 𝒆𝒙𝒑𝒆𝒓𝒊𝒆𝒏𝒄𝒆,
+            𝑰𝒏𝒅𝒖𝒍𝒈𝒆 𝒊𝒏 𝒕𝒉𝒆 𝒔𝒐𝒑𝒉𝒊𝒔𝒕𝒊𝒄𝒂𝒕𝒊𝒐𝒏 𝒐𝒇 𝒎𝒐𝒅𝒆𝒓𝒏 𝒍𝒖𝒙𝒖𝒓𝒚,
+            𝑨𝒏𝒅 𝒆𝒍𝒆𝒗𝒂𝒕𝒆 𝒆𝒗𝒆𝒓𝒚 𝒎𝒐𝒎𝒆𝒏𝒕 𝒐𝒇 𝒚𝒐𝒖𝒓 𝒍𝒊𝒇𝒆.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5>Contact</h5>
+        <p><i class="fa-solid fa-envelope me-2"></i> naturalwhisper@gmail.com</p>
+        <p><i class="fa-solid fa-phone me-2"></i> +880 1234 567 890</p>
+        <p><i class="fa-solid fa-map-marker-alt me-2"></i> Bangabandhu Sheikh Mujibur Rahman Science and Technology University</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5>Stay Connected</h5>
+        <div class="social-icons mt-2">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="text-secondary">
+    <div class="text-center">
+      <p>&copy; {% now "Y" %} Natural Whisper</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
